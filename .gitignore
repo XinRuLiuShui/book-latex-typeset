@@ -1,0 +1,11 @@
+# LaTeX 中间文件
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# 商业字体（华文隶书，不随仓库分发）
+fonts/SIMLI.TTF

@@ -1,0 +1,90 @@
+% ==================================================================
+%  guji.sty —— 雙欄古籍版式
+%  ------------------------------------------------------------------
+%  配合 XeLaTeX 使用，需要 ctexbook 类：
+%
+%      \documentclass[UTF8, a4paper, oneside, 12pt, twocolumn]{ctexbook}
+%      \newcommand{\bookname}{宋論}      % 可选：页眉书名，须在加载本包之前
+%      \usepackage{guji}                 % 黑体正文（默认）
+%      % \usepackage[song]{guji}         % 宋体正文
+%      % \usepackage[hei]{guji}          % 黑体正文
+%
+%      \begin{document}
+%      \chapter{太祖}                    % 篇名
+%      \jie{一}                          % 小节（数字手写）
+%      正文段落……
+%      \end{document}
+%
+%  字体从 \gujifontdir（默认 fonts/，相对当前编译目录）读取，
+%  所以 fonts/ 目录要和 .tex 放在同一层。
+% ==================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{guji}[2026/11/22 v1.0 雙欄古籍版式]
+
+% ---------------- 字体选项 ----------------
+\DeclareOption{song}{%
+    \def\guji@font{SourceHanSerifSC-Regular}%
+    \def\guji@fext{.otf}%
+}
+\DeclareOption{hei}{%
+    \def\guji@font{AlibabaPuHuiTi-2-55-Regular}%
+    \def\guji@fext{.ttf}%
+}
+\ExecuteOptions{hei}
+\ProcessOptions\relax
+
+\providecommand{\gujifontdir}{fonts/}
+\setCJKmainfont[Path=\gujifontdir, Extension=\guji@fext]{\guji@font}
+
+% ---------------- 页面 ----------------
+\RequirePackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm}
+\setlength{\columnsep}{1cm}
+\setlength{\columnseprule}{0.4pt}
+
+% ---------------- 行距与段落 ----------------
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+% ---------------- 页眉页脚 ----------------
+\RequirePackage{fancyhdr}
+\providecommand{\bookname}{無名}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\zihao{5}\bookname}
+\renewcommand{\thepage}{\chinese{page}}
+\fancyfoot[C]{\zihao{5}第\thepage 頁}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
+
+% ---------------- 标题 ----------------
+% beforeskip / afterskip 经实测调成上下留白等宽（各约 25pt），
+% 要整体加宽或收紧时，两个值按同一增量一起改。
+\ctexset{
+    chapter = {
+        name = {},
+        number = {},
+        aftername = {},          % 不设此项会残留一个 \quad，标题整体右偏半字
+        format = \centering\fontsize{22pt}{30pt}\selectfont,
+        beforeskip = 0pt,
+        afterskip  = 1.4\baselineskip,
+    },
+    section = {
+        format = \centering\fontsize{14pt}{20pt}\selectfont,
+        beforeskip = 0.7\baselineskip,
+        afterskip  = 1\baselineskip,
+    }
+}
+
+% 小节标题：\jie{一}、\jie{二}……
+\newcommand{\jie}[1]{\section*{#1}}
+
+% ---------------- 超链接 ----------------
+\RequirePackage[hidelinks, bookmarksnumbered]{hyperref}
+
+\endinput
