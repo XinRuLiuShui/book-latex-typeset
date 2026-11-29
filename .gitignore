@@ -9,3 +9,7 @@
 
 # 商业字体（华文隶书，不随仓库分发）
 fonts/SIMLI.TTF
+
+# Python 虚拟环境
+.venv/
+__pycache__/
