@@ -36,6 +36,9 @@
 \providecommand{\gujifontdir}{fonts/}
 \setCJKmainfont[Path=\gujifontdir, Extension=\guji@fext]{\guji@font}
 
+% 缺字符号 □（U+25A1）和 ■（U+25A0）交给中文字体，否则会回退到西文字体而变成空白
+\xeCJKDeclareCharClass{CJK}{"25A1, "25A0}
+
 % ---------------- 页面 ----------------
 \RequirePackage{geometry}
 \geometry{top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm}
@@ -54,10 +57,27 @@
 \fancyhf{}
 \fancyhead[C]{\zihao{5}\bookname}
 \renewcommand{\thepage}{\chinese{page}}
-\fancyfoot[C]{\zihao{5}第\thepage 頁}
+\fancyfoot[C]{\zihao{5}第\thepage 页}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
 \setlength{\headheight}{15pt}
+
+% ---------------- 封面 ----------------
+% 只有书名、页面居中；在 \begin{document} 后调用 \gujicover
+% 版心比纸面整体偏下（页眉占位所致），算出需要上移的量
+\newlength\gujicoverdelta
+\setlength\gujicoverdelta{\dimexpr 0.5\textheight + 1in + \topmargin
+                         + \headheight + \headsep - 0.5\paperheight\relax}
+
+\newcommand{\gujicover}{%
+    \begin{titlepage}%
+        \centering
+        \noindent\vbox to \textheight{\vfil
+            {\fontsize{40pt}{52pt}\selectfont \bookname\par}%
+            \vskip \dimexpr 2\gujicoverdelta\relax
+        \vfil}%
+    \end{titlepage}%
+}
 \makeatletter
 \let\ps@plain\ps@fancy
 \makeatother
@@ -72,17 +92,63 @@
         aftername = {},          % 不设此项会残留一个 \quad，标题整体右偏半字
         format = \centering\fontsize{22pt}{30pt}\selectfont,
         beforeskip = 0pt,
-        afterskip  = 1.4\baselineskip,
+        afterskip  = 1.0\baselineskip,
     },
     section = {
         format = \centering\fontsize{14pt}{20pt}\selectfont,
-        beforeskip = 0.7\baselineskip,
-        afterskip  = 1\baselineskip,
+        beforeskip = 0.3\baselineskip,
+        afterskip  = 0.6\baselineskip,
     }
 }
 
-% 小节标题：\jie{一}、\jie{二}……
-\newcommand{\jie}[1]{\section*{#1}}
+% 小节标题：\jie{一}、\jie{二}……（同时写入目录）
+\newcommand{\jie}[1]{%
+    \section*{#1}%
+    \phantomsection
+    \addcontentsline{toc}{section}{#1}%
+}
+
+% 目录只收篇名和小节两级
+\setcounter{tocdepth}{1}
+
+% 目录页不显示页眉页脚、不参与正文页码；目录结束后正文从第一页开始
+\makeatletter
+\let\gujisavedpsplain\ps@plain
+\newcommand{\gujitoc}{%
+    \let\ps@plain\ps@empty
+    \pagestyle{empty}%
+    \tableofcontents
+    \clearpage
+    \let\ps@plain\gujisavedpsplain
+    \pagestyle{fancy}%
+    \setcounter{page}{1}%
+}
+\makeatother
+
+% 目录页码用中文数字（一百零五 之类），默认 1.55em 太窄会溢出到页边外
+\makeatletter
+\renewcommand{\@pnumwidth}{4.5em}
+\renewcommand{\@tocrmarg}{5em}
+
+% 目录里篇名一行稍大（字体没有粗体，用字号区分层级）
+\renewcommand*\l@chapter[2]{%
+    \ifnum \c@tocdepth >\m@ne
+        \addpenalty{-\@highpenalty}%
+        \vskip 1em \@plus\p@
+        \setlength\@tempdima{0pt}%
+        \begingroup
+            \parindent \z@ \rightskip \@pnumwidth
+            \parfillskip -\@pnumwidth
+            \leavevmode \large
+            \advance\leftskip\@tempdima
+            \hskip -\leftskip
+            #1\nobreak
+            \leaders\hbox{$\m@th\mkern \@dotsep mu\hbox{.}\mkern \@dotsep mu$}\hfill
+            \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+            \penalty\@highpenalty
+        \endgroup
+    \fi}
+\makeatother
 
 % ---------------- 超链接 ----------------
 \RequirePackage[hidelinks, bookmarksnumbered]{hyperref}

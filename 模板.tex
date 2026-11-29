@@ -10,6 +10,8 @@
 %       正文段落，段与段之间空一行，段首不要留全角空格
 %  4. 页眉书名改下面 \bookname 一行
 %  5. 宋体正文：把 \usepackage{guji} 改成 \usepackage[song]{guji}
+%  6. 目录：下面的 \tableofcontents 会自动列出 \chapter 和 \jie；
+%     不要目录就把这一行删掉
 % ==================================================================
 \documentclass[UTF8, a4paper, oneside, 12pt, twocolumn]{ctexbook}
 
@@ -17,6 +19,12 @@
 \usepackage{guji}
 
 \begin{document}
+
+% 封面（无页眉页脚，不计页码）
+\gujicover
+
+% 目录：不显示页眉页脚、不占页码；结束后正文从第一页开始
+\gujitoc
 
 \chapter{太祖}
 
