@@ -16,6 +16,8 @@
 | `typst/guji.typ` | Typst 版模板：封面、目录、双栏、篇名/小节 |
 | `typst/tex2typ.py` | 把本模板生成的 `.tex` 转成 `.typ` |
 | `typst/demo.typ` | Typst 最小示例 |
+| `typst/世说新语.typ` | Typst 版整本示例（由 tex2typ.py 转换） |
+| `codebook.py` | 把源码打包成可打印的代码本（行号、目录、横向排版） |
 | `使用手册.md` | 完整说明（Tectonic、模板、脚本、常见问题） |
 
 ## 快速开始
