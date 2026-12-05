@@ -18,6 +18,7 @@
 | `typst/demo.typ` | Typst 最小示例 |
 | `typst/世说新语.typ` | Typst 版整本示例（由 tex2typ.py 转换） |
 | `codebook.py` | 把源码打包成可打印的代码本（行号、目录、横向排版） |
+| `freertos/` | FreeRTOS 源码阅读本示例（9pt，纵向/横向，含 .tex 与 .pdf） |
 | `使用手册.md` | 完整说明（Tectonic、模板、脚本、常见问题） |
 
 ## 快速开始
