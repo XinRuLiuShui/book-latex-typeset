@@ -1,6 +1,7 @@
 # 古籍排版模板
 
-双栏中文古籍排版：`ctexbook` + 自制版式包 `guji.sty`，附字体与 txt 转换脚本。
+双栏中文古籍排版：`ctexbook` + 自制版式包 `guji.sty`，附字体与 txt 转换脚本；
+另有一份 **Typst 版模板**（`typst/`，试验中，编译只需一两秒）。
 
 ## 内容
 
@@ -12,6 +13,9 @@
 | `宋论.tex` | 示例：散文 |
 | `离骚.tex` | 示例：韵文 |
 | `fonts/` | 阿里巴巴普惠体（免费商用）、思源宋体（OFL）；华文隶书因授权原因不随仓库分发 |
+| `typst/guji.typ` | Typst 版模板：封面、目录、双栏、篇名/小节 |
+| `typst/tex2typ.py` | 把本模板生成的 `.tex` 转成 `.typ` |
+| `typst/demo.typ` | Typst 最小示例 |
 | `使用手册.md` | 完整说明（Tectonic、模板、脚本、常见问题） |
 
 ## 快速开始
@@ -23,6 +27,13 @@ tectonic -X compile 新书.tex
 ```
 
 Overleaf：上传 `guji.sty`、`fonts/` 和 `.tex`，Compiler 选 **XeLaTeX**。
+
+Typst 版：
+
+```bash
+cd typst
+typst compile --font-path ../fonts demo.typ
+```
 
 ## 文档
 

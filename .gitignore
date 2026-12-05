@@ -13,3 +13,6 @@ fonts/SIMLI.TTF
 # Python 虚拟环境
 .venv/
 __pycache__/
+
+# Typst 生成的 PDF（示例，不随仓库分发）
+typst/*.pdf
