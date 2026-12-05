@@ -23,7 +23,7 @@
 #let guji(
   book: "書名",
   font: ("Alibaba PuHuiTi 2.0", "Noto Serif CJK TC", "Liberation Serif"),
-  body-size: 14pt,
+  body-size: 15pt,
   chapter-size: 22pt,
   jie-size: 14pt,
   margin: (top: 2.5cm, bottom: 2.5cm, left: 1.5cm, right: 1.5cm),
@@ -31,7 +31,7 @@
 ) = {
   guji-book.update(book)
   set text(font: font, size: body-size, lang: "zh")
-  set par(first-line-indent: 2em, justify: true, leading: 0.65em)
+  set par(first-line-indent: (amount: 2em, all: true), justify: true, leading: 0.65em)
   set page(
     paper: "a4",
     margin: margin,
@@ -42,7 +42,7 @@
       v(-0.55em)
       line(length: 100%, stroke: 0.4pt)
     },
-    footer: context align(center)[#text(size: 10.5pt)[第#numbering("一", counter(page).get().first())頁]],
+    footer: context align(center)[#text(size: 10.5pt)[第#numbering("一", counter(page).get().first())页]],
     background: context {
       if guji-body.get() {
         // 篇名所在页的栏线要从标题下方开始，避免穿过通栏标题
@@ -81,6 +81,7 @@
 // 目录：不显示页眉页脚、不编页码；结束后正文从第一页开始
 #let guji-toc() = {
   page(header: none, footer: none, numbering: none)[
+    set par(first-line-indent: 0pt)
     #align(center)[#text(size: 22pt, "目錄")]
     #v(1em)
     #outline(title: none, depth: 2)
