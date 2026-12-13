@@ -14,10 +14,11 @@ def main():
     ap.add_argument('-o', '--output', default='合并后的古籍.pdf', help='输出文件名')
     a = ap.parse_args()
 
-    OUTPUT_FILE = BASE_DIR / a.output
+    OUTPUT_FILE = Path(a.output) if a.pdfs else BASE_DIR / a.output
 
     if a.pdfs:
-        pdf_files = [BASE_DIR / p for p in a.pdfs]
+        # 命令行给出的路径相对当前目录解析
+        pdf_files = [Path(p) for p in a.pdfs]
     else:
         pdf_files = sorted(BASE_DIR.glob('*.pdf'), key=lambda p: p.name)
 

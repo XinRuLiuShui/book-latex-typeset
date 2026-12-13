@@ -1,49 +1,74 @@
-# 古籍排版模板
+# 古籍排版
 
-双栏中文古籍排版：`ctexbook` + 自制版式包 `guji.sty`，附字体与 txt 转换脚本；
-另有一份 **Typst 版模板**（`typst/`，试验中，编译只需一两秒）。
+双栏中文古籍排版：LaTeX（`ctexbook` + `guji.sty`）与 Typst 两个实现，
+附字体、txt 转换脚本、代码本、PDF 合并和时间记录表。
 
-## 内容
+## 目录结构
 
-| 文件 | 说明 |
-|---|---|
-| `guji.sty` | 版式：A4 双栏、页眉页脚、标题间距、字体切换 |
-| `模板.tex` | 空白骨架，新书从这里开始 |
-| `txt2tex.py` | 纯文本 `.txt` 一键转 `.tex`（自动分段、识别小节号） |
-| `宋论.tex` | 示例：散文 |
-| `离骚.tex` | 示例：韵文 |
-| `fonts/` | 阿里巴巴普惠体（免费商用）、思源宋体（OFL）；华文隶书因授权原因不随仓库分发 |
-| `typst/guji.typ` | Typst 版模板：封面、目录、双栏、篇名/小节 |
-| `typst/tex2typ.py` | 把本模板生成的 `.tex` 转成 `.typ` |
-| `typst/demo.typ` | Typst 最小示例 |
-| `typst/世说新语.typ` | Typst 版整本示例（由 tex2typ.py 转换） |
-| `codebook.py` | 把源码打包成可打印的代码本（行号、目录、横向排版） |
-| `freertos/` | FreeRTOS 源码阅读本示例（9pt，纵向/横向，含 .tex 与 .pdf） |
-| `使用手册.md` | 完整说明（Tectonic、模板、脚本、常见问题） |
+```
+古籍排版/
+├── latex/        LaTeX 版：guji.sty、模板、示例书稿、fonts/
+├── typst/        Typst 版：guji.typ、demo、世说新语示例、tex2typ.py
+├── tools/        txt2tex.py / book2tex.py / merge.py / codebook.py
+├── freertos/     FreeRTOS 源码阅读本（codebook.py 生成）
+├── timesheets/   每日时间记录表（Typst）
+├── docs/         说明.md、使用手册.md、备份/
+└── .venv/        merge.py 用的虚拟环境（不纳入版本控制）
+```
 
 ## 快速开始
 
+### LaTeX（书稿）
+
 ```bash
-cp 模板.tex 新书.tex
-# 改 \bookname、\chapter、\jie 和正文
+cd latex
+cp 模板.tex 新书.tex          # 改 \bookname、\chapter、\jie 和正文
 tectonic -X compile 新书.tex
 ```
 
-Overleaf：上传 `guji.sty`、`fonts/` 和 `.tex`，Compiler 选 **XeLaTeX**。
+Overleaf：上传 `latex/guji.sty`、`latex/fonts/` 和 `.tex`，Compiler 选 **XeLaTeX**。
 
-Typst 版：
+### Typst（书稿）
 
 ```bash
 cd typst
-typst compile --font-path ../fonts demo.typ
+typst compile --font-path ../latex/fonts demo.typ
+```
+
+### 脚本
+
+```bash
+# 纯文本 → LaTeX
+python3 tools/txt2tex.py 书.txt -b 書名 -c 篇名
+python3 tools/book2tex.py 书.txt -b 書名 --section
+
+# .tex → .typ
+python3 typst/tex2typ.py latex/世说新语.tex -o typst/世说新语.typ
+
+# 合并 PDF（需要 .venv）
+.venv/bin/python tools/merge.py latex/吕氏春秋.pdf latex/淮南子.pdf \
+    latex/世说新语.pdf -o 三书合集.pdf
+
+# 代码本
+python3 tools/codebook.py 文件1.c 文件2.h -o 代码本.tex -t 标题 --size 9
+```
+
+### 时间记录表
+
+```bash
+cd timesheets
+typst compile timesheet.typ        # 15 分钟一格
+typst compile timesheet-10.typ     # 10 分钟一格
 ```
 
 ## 文档
 
-详细用法见 [使用手册.md](使用手册.md)。
+- `docs/说明.md`：速查；
+- `docs/使用手册.md`：完整说明（环境、模板、脚本、常见问题）；
+- `docs/备份/`：早期版式备份。
 
-## 字体授权
+## 字体
 
-- 阿里巴巴普惠体：免费商用，可再分发；
-- 思源宋体：SIL Open Font License 1.1；
-- 华文隶书（SIMLI.TTF）为商业字体，未包含在仓库中。
+- 阿里巴巴普惠体：免费商用；
+- 思源宋体：SIL OFL；
+- 华文隶书（SIMLI.TTF）为商业字体，不随仓库分发。
