@@ -30,6 +30,7 @@
       columns: (12mm, 32.5mm),
       rows: (5.5mm,) + (row-h,) * n,
       stroke: 0.55pt + luma(60),
+      fill: (x, y) => if y >= 1 and calc.odd(calc.quo(y - 1, per)) { luma(235) } else { white },
       align: center + horizon,
       inset: (x: 0.4mm, y: 0mm),
       ..rows.flatten(),

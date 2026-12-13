@@ -18,18 +18,19 @@
   for h in range(6) {
     for i in range(per) {
       rows.push((
-        [#text(size: 8.5pt, fill: luma(70))[#two(h0 + h):#two(i * slot-min)]],
+        [#text(size: 6.5pt, fill: luma(70))[#two(h0 + h):#two(i * slot-min)]],
         "",
       ))
     }
   }
   [
-    #align(center)[#text(size: 12pt, weight: "bold")[#two(h0) — #two(h0 + 6)]]
+    #align(center)[#text(size: 9pt, weight: "bold")[#two(h0) — #two(h0 + 6)]]
     #v(1mm)
     #table(
       columns: (12mm, 32.5mm),
       rows: (5.5mm,) + (row-h,) * n,
       stroke: 0.55pt + luma(60),
+      fill: (x, y) => if y >= 1 and calc.odd(calc.quo(y - 1, per)) { luma(235) } else { white },
       align: center + horizon,
       inset: (x: 0.4mm, y: 0mm),
       ..rows.flatten(),
@@ -43,9 +44,9 @@
 #grid(
   columns: (1fr, 1fr, 1fr),
   align: center,
-  [#text(size: 12pt)[日期：] #box(width: 22mm, stroke: (bottom: 0.6pt))[]],
-  [#text(size: 12pt)[星期：] #box(width: 22mm, stroke: (bottom: 0.6pt))[]],
-  [#text(size: 12pt)[天气：] #box(width: 22mm, stroke: (bottom: 0.6pt))[]],
+  [#text(size: 10pt)[日期：] #box(width: 22mm, stroke: (bottom: 0.6pt))[]],
+  [#text(size: 10pt)[星期：] #box(width: 22mm, stroke: (bottom: 0.6pt))[]],
+  [#text(size: 10pt)[天气：] #box(width: 22mm, stroke: (bottom: 0.6pt))[]],
 )
 #v(2.5mm)
 
